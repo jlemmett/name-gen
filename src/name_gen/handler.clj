@@ -3,7 +3,7 @@
             [ring.middleware.resource :refer [wrap-resource]]
             [ring.middleware.file-info :refer [wrap-file-info]]
             [hiccup.middleware :refer [wrap-base-url]]
-            [compojure.handler :as handler]
+            [ring.middleware.defaults :refer [wrap-defaults site-defaults]]
             [compojure.route :as route]
             [name-gen.routes.home :refer [home-routes]]))
 
@@ -19,7 +19,7 @@
 
 (def app
   (-> (routes home-routes app-routes)
-      (handler/site)
+      (wrap-defaults site-defaults)
       (wrap-base-url)))
 
 
