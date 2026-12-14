@@ -1,11 +1,11 @@
-(ns name-gen.handler
+(ns name_gen.handler
   (:require [compojure.core :refer [defroutes routes]]
+            [compojure.route :as route]
+            [ring.middleware.defaults :refer [wrap-defaults site-defaults]]
             [ring.middleware.resource :refer [wrap-resource]]
             [ring.middleware.file-info :refer [wrap-file-info]]
-            [hiccup.middleware :refer [wrap-base-url]]
-            [compojure.handler :as handler]
-            [compojure.route :as route]
-            [name-gen.routes.home :refer [home-routes]]))
+            [name_gen.routes.home :refer [home-routes]]
+            [name_gen.routes.api :refer [api-routes]]))
 
 (defn init []
   (println "name-gen is starting"))
@@ -14,12 +14,10 @@
   (println "name-gen is shutting down"))
 
 (defroutes app-routes
-  (route/resources "/")
   (route/not-found "Not Found"))
 
 (def app
-  (-> (routes home-routes app-routes)
-      (handler/site)
-      (wrap-base-url)))
-
-
+  (-> (routes api-routes home-routes app-routes)
+      (wrap-defaults (assoc-in site-defaults [:response :body-splicing] false))
+      (wrap-resource "public")
+      (wrap-file-info)))

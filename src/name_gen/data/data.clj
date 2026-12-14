@@ -1,4 +1,4 @@
-(ns name-gen.data.data)
+(ns name_gen.data.data)
 
 ;; http://www.sanakirja.org/cat.php?id=4&l=17&start=100
 ;; http://www.sanakirja.org/cat.php?id=4&l=17&start=200

@@ -1,9 +1,10 @@
-(ns name-gen.views.layout
+(ns name_gen.views.layout
   (:require [hiccup.page :refer [html5 include-css]]))
 
 (defn common [& body]
   (html5
-    [:head
-     [:title "name-gen 0.3.1 (rela ilves)"]
-     (include-css "/css/screen.css")]
-    [:body body]))
+   [:head
+    [:meta {:charset "utf-8"}]
+    [:title "name-gen 0.5.0"]
+    (include-css "/css/screen.css")]
+   [:body body]))
